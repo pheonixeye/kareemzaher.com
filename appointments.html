@@ -66,9 +66,9 @@
   <link rel="stylesheet" href="styles/footer.css" />
   <link rel="stylesheet" href="styles/page_content.css" />
   <link rel="stylesheet" href="styles/floating_btn.css" />
-  <link rel="stylesheet" href="styles/flip_calender.css" />
   <link rel="stylesheet" href="styles/alert_template.css" />
   <link rel="stylesheet" href="styles/breadcrumb.css" />
+  <link rel="stylesheet" href="styles/appointments_page.css" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
   <!-- Google tag (gtag.js) -->
@@ -77,13 +77,13 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-SLJ86T2515');
   </script>
   <!-- Google Fonts Preconnect & Cairo Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
 </head>
 
 <body id="appointments-id">
@@ -91,77 +91,211 @@
     <nav class="breadcrumb">
       <a href="index.html" lang-key="Home">الرئيسية</a> &gt; <span lang-key="Appointments">حجز موعد</span>
     </nav>
-    <div id="calender" class="calender">
-      <!-- CALENDER-FRONT-->
-      <div id="calender-front" class="calender-front">
-        <div id="current-date" class="current-date">
-          <h1 id="calender-header-weekday-day"></h1>
-          <button id="prev-month-btn" type="button" class="date-nav-btn">
-            &#9664;
-          </button>
-          <h1 id="calender-header-month-year"></h1>
-          <button id="next-month-btn" type="button" class="date-nav-btn">
-            &#9658;
-          </button>
-        </div>
-        <div id="current-month" class="current-month"></div>
-      </div>
-      <!-- CALENDER-BACK-->
-      <div class="calender-back">
-        <div class="name-input-div">
-          <p></p>
-          <label lang-key="label-name" class="name-label-text">الاسم</label>
-          <i>&#129333;</i>
-          <input id="name-input" type="text" required placeholder="ABCD..." />
-        </div>
-        <div class="mobile-input-div">
-          <p></p>
-          <label lang-key="label-mobile" class="mobile-label-text">رقم الموبايل</label>
-          <i>&#128241;</i>
-          <input id="mobile-input" type="tel" required placeholder="##-###-###-###" />
-        </div>
-        <div class="info">
-          <div class="date">
-            <p>
-              <span class="info-date title-date" lang-key="date">التاريخ : </span>
-              <span class="info-date value-date">MMM WKDY ddth, yyyy</span>
-            </p>
-            <p>
-              <span class="info-time title-time" lang-key="time">الوقت : </span>
-              <span class="info-time value-time">08:00 - 10:00 <span lang-key="pm">مساء</span></span>
-            </p>
+
+    <main class="ap-shell">
+      <div class="ap-stack">
+
+        <!-- Privacy ribbon -->
+        <div class="ap-ribbon" aria-label="privacy notice">
+          <div class="ap-ribbon-left">
+            <span class="material-symbols-outlined">verified_user</span>
+            <span lang-key="ap-privacy">خصوصية وسرية طبية 100% | بياناتك محمية</span>
           </div>
-          <!-- <div class="address">
-              <p>
-                <span lang-key="address:">العنوان : </span>
-                <span lang-key="address-data"
-                  >Zahraa El Maadi, El Nada Tower, First Floor.</span
-                >
-              </p>
-            </div> -->
-          <div class="observations">
-            <p>
-              <span lang-key="additional-info">معلومات اضافية : </span>
-              <span lang-key="sms">سيتم تاكيد الموعد عن طريق فريق الريسبشن.</span>
-            </p>
+          <span class="ap-badge-gold"><span class="ap-dot"></span><span lang-key="ap-private-clinic">عيادة خاصة</span></span>
+        </div>
+
+        <!-- Doctor credential card -->
+        <section class="ap-card ap-card-pad" aria-label="doctor info">
+          <div class="ap-doctor">
+            <div class="ap-doctor-avatar">
+              <img src="images_webp/doctor.webp" alt="د. كريم زاهر" width="64" height="64" />
+              <span class="ap-avatar-icon"><span class="material-symbols-outlined">medical_services</span></span>
+            </div>
+            <div class="ap-doctor-info">
+              <div class="ap-doctor-kicker" lang-key="ap-doc-kicker">استشاري جراحة المسالك البولية والذكورة</div>
+              <h1 class="ap-doctor-name" lang-key="docname">د. كريم زاهر</h1>
+              <p class="ap-doctor-sub" lang-key="ap-doc-sub">ماجستير جراحة المسالك البولية - جامعة الأزهر / قصر العيني</p>
+              <div class="ap-cred-chip">
+                <span class="material-symbols-outlined">verified</span>
+                <span lang-key="ap-doc-eau">عضو الجمعية الأوروبية لجراحة المسالك البولية (EAU)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stepper -->
+        <div class="ap-card ap-card-pad" aria-label="booking steps">
+          <div class="ap-stepper">
+            <div class="ap-step is-active" data-step-indicator="1">
+              <div class="ap-step-num">1</div>
+              <div class="ap-step-label" lang-key="ap-step1">نوع الكشف</div>
+            </div>
+            <div class="ap-step-line" data-step-line="1"></div>
+            <div class="ap-step" data-step-indicator="2">
+              <div class="ap-step-num">2</div>
+              <div class="ap-step-label" lang-key="ap-step2">الموعد</div>
+            </div>
+            <div class="ap-step-line" data-step-line="2"></div>
+            <div class="ap-step" data-step-indicator="3">
+              <div class="ap-step-num">3</div>
+              <div class="ap-step-label" lang-key="ap-step3">بياناتك</div>
+            </div>
           </div>
         </div>
 
-        <div class="actions">
-          <button class="save" lang-key="confirm">تاكيد</button>
-          <button class="dismiss" lang-key="cancel">الرجوع</button>
+        <!-- Consultation type -->
+        <section class="ap-card ap-card-pad" aria-labelledby="ap-type-title">
+          <div class="ap-section-head">
+            <h2 id="ap-type-title" class="ap-section-title"><span class="material-symbols-outlined">stethoscope</span><span lang-key="ap-type-title">اختر نوع الاستشارة</span></h2>
+            <span class="ap-section-hint" lang-key="ap-required">مطلوب</span>
+          </div>
+          <div class="ap-type-grid" id="ap-consultation-types">
+            <button type="button" class="ap-type-card is-selected" data-consultation="clinic">
+              <div class="ap-type-main">
+                <div class="ap-type-icon"><span class="material-symbols-outlined">apartment</span></div>
+                <div>
+                  <div class="ap-type-title"><span lang-key="ap-type-clinic">كشف بالعيادة (المعادي)</span> <span class="ap-type-tag" lang-key="ap-most-comprehensive">الأشمل</span></div>
+                  <p class="ap-type-desc" lang-key="ap-type-clinic-desc">فحص سريري كامل ومناقشة تفصيلية للحالة والخطة العلاجية.</p>
+                </div>
+              </div>
+              <span class="ap-check"><span class="material-symbols-outlined">check</span></span>
+            </button>
+            <!-- <button type="button" class="ap-type-card" data-consultation="online">
+              <div class="ap-type-main">
+                <div class="ap-type-icon"><span class="material-symbols-outlined">videocam</span></div>
+                <div>
+                  <div class="ap-type-title"><span lang-key="ap-type-online">استشارة أونلاين</span></div>
+                  <p class="ap-type-desc" lang-key="ap-type-online-desc">مناسبة لمتابعة التقارير أو الاستشارات الأولية عن بُعد.</p>
+                </div>
+              </div>
+              <span class="ap-check"><span class="material-symbols-outlined">check</span></span>
+            </button> -->
+          </div>
+        </section>
+
+        <!-- Specialty / complaint -->
+        <section class="ap-card ap-card-pad" aria-labelledby="ap-spec-title">
+          <div class="ap-section-head">
+            <h2 id="ap-spec-title" class="ap-section-title"><span class="material-symbols-outlined">category</span><span lang-key="ap-spec-title">الشكوى / التخصص</span></h2>
+            <span class="ap-section-hint muted" lang-key="ap-choose-one">اختر واحدة</span>
+          </div>
+          <div class="ap-chip-grid" id="ap-specialties">
+            <button type="button" class="ap-chip is-selected" data-specialty="varicocele"><span lang-key="ap-spec-varicocele">دوالي الخصية وتأخر الإنجاب</span><span class="material-symbols-outlined">check_circle</span></button>
+            <button type="button" class="ap-chip" data-specialty="ed"><span lang-key="ap-spec-ed">ضعف الانتصاب ودعامات</span><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+            <button type="button" class="ap-chip" data-specialty="stones"><span lang-key="ap-spec-stones">حصوات الكلى والحالب</span><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+            <button type="button" class="ap-chip" data-specialty="prostate"><span lang-key="ap-spec-prostate">تضخم البروستاتا والتبول</span><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+            <button type="button" class="ap-chip" data-specialty="uti"><span lang-key="ap-spec-uti">التهابات المسالك البولية</span><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+            <button type="button" class="ap-chip" data-specialty="other"><span lang-key="ap-spec-other">أخرى / استشارة شاملة</span><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+          </div>
+        </section>
+
+        <!-- Date & time -->
+        <section class="ap-card ap-card-pad" aria-labelledby="ap-date-title">
+          <div class="ap-section-head">
+            <h2 id="ap-date-title" class="ap-section-title"><span class="material-symbols-outlined">event_available</span><span lang-key="ap-date-title">اختر اليوم والوقت</span></h2>
+            <span class="ap-section-hint" id="ap-month-label"></span>
+          </div>
+          <div class="ap-notice">
+            <span class="material-symbols-outlined">info</span>
+            <span lang-key="ap-clinic-hours-notice">مواعيد العيادة: السبت، الثلاثاء، الأربعاء، الخميس من 7:00 م إلى 10:00 م</span>
+          </div>
+          <div class="ap-dates" id="ap-date-list" aria-label="available dates"></div>
+          <div style="margin-top:12px;">
+            <div class="ap-slots-label" lang-key="ap-available-slots">الفترات المتاحة:</div>
+            <div class="ap-slots" id="ap-time-slots" aria-label="time slots"></div>
+          </div>
+        </section>
+
+        <!-- Patient form -->
+        <section class="ap-card ap-card-pad" aria-labelledby="ap-form-title">
+          <div class="ap-section-head">
+            <h2 id="ap-form-title" class="ap-section-title"><span class="material-symbols-outlined">person_outline</span><span lang-key="ap-form-title">بيانات المريض</span></h2>
+            <span class="ap-section-hint" lang-key="ap-encrypted">مشفر وآمن</span>
+          </div>
+          <form id="ap-booking-form" class="ap-form" novalidate>
+            <div class="ap-field">
+              <div class="ap-field-head">
+                <label class="ap-label" for="ap-name" lang-key="label-name">الاسم</label>
+                <span class="ap-label-hint" lang-key="ap-name-hint">كما تود أن يتم مخاطبتك</span>
+              </div>
+              <div class="ap-input-wrap">
+                <input class="ap-input" id="ap-name" name="name" type="text" autocomplete="name" required placeholder="الاسم بالكامل" />
+                <span class="material-symbols-outlined ap-input-icon">person</span>
+              </div>
+            </div>
+            <div class="ap-field">
+              <div class="ap-field-head">
+                <label class="ap-label" for="ap-phone" lang-key="label-mobile">رقم الموبايل</label>
+                <span class="ap-label-hint primary" lang-key="ap-phone-hint">لتأكيد الموعد</span>
+              </div>
+              <div class="ap-input-wrap">
+                <input class="ap-input ltr" id="ap-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="01xxxxxxxxx" />
+                <span class="material-symbols-outlined ap-input-icon">call</span>
+              </div>
+            </div>
+            <div class="ap-field">
+              <label class="ap-label" for="ap-notes" lang-key="ap-notes-label">ملاحظات أو أعراض (اختياري)</label>
+              <textarea class="ap-textarea" id="ap-notes" name="notes" rows="3" placeholder="اشرح بإيجاز ما تعاني منه..." lang-key-placeholder="ap-notes-placeholder"></textarea>
+            </div>
+            <label class="ap-check-row">
+              <input type="checkbox" id="ap-privacy" checked />
+              <span lang-key="ap-privacy-agree">أوافق على التواصل معي لتأكيد الموعد واحترام خصوصية بياناتي الطبية.</span>
+            </label>
+            <div class="ap-error" id="ap-error" role="alert"></div>
+          </form>
+        </section>
+
+        <!-- Location -->
+        <section class="ap-card ap-card-pad" aria-labelledby="ap-loc-title">
+          <div class="ap-location-head">
+            <div class="ap-loc-icon"><span class="material-symbols-outlined">location_on</span></div>
+            <div>
+              <h2 id="ap-loc-title" class="ap-loc-title" lang-key="ap-loc-title">موقع العيادة</h2>
+              <p class="ap-loc-addr" lang-key="address-data">زهراء المعادي - الشطر الثالث عشر - برج الندي - الدور الاول</p>
+            </div>
+          </div>
+          <iframe class="ap-map" title="clinic location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3456.333464319708!2d31.313541674747775!3d29.969845222102883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145839cdf3fc8a2d%3A0x7f601d548cf1ffd4!2z2K8gLyDZg9ix2YrZhSDYstin2YfYsSAtINin2K7Ytdin2KbZiiDYrNix2KfYrdipINin2YTZhdiz2KfZhNmDINin2YTYqNmI2YTZitipINmIINin2YTYsNmD2YjYsdipINmIINin2YTYudmC2YU!5e0!3m2!1sen!2seg!4v1688337423723!5m2!1sen!2seg"></iframe>
+          <a class="ap-map-link" href="https://www.google.com/maps/place/%D8%AF+%2F+%D9%83%D8%B1%D9%8A%D9%85+%D8%B2%D8%A7%D9%87%D8%B1+-+%D8%A7%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A+%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9+%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83+%D8%A7%D9%84%D8%A8%D9%88%D9%84%D9%8A%D8%A9+%D9%88+%D8%A7%D9%84%D8%B0%D9%83%D9%88%D8%B1%D8%A9+%D9%88+%D8%A7%D9%84%D8%B9%D9%82%D9%85%E2%80%AD/@29.969841,31.316117,17z/data=!4m6!3m5!1s0x145839cdf3fc8a2d:0x7f601d548cf1ffd4!8m2!3d29.9698406!4d31.3161166!16s%2Fg%2F11jk_pgwdh?hl=ar&entry=ttu" target="_blank" rel="noopener">
+            <span class="material-symbols-outlined">navigation</span><span lang-key="ap-directions">فتح الاتجاهات في خرائط Google</span>
+          </a>
+          <div class="ap-arrive">
+            <span class="material-symbols-outlined">alarm</span>
+            <span lang-key="ap-arrive-note">يرجى الحضور قبل الموعد بـ 10 دقائق لإتمام إجراءات الاستقبال.</span>
+          </div>
+        </section>
+
+        <!-- Price / CTA -->
+        <!-- <section class="ap-price" aria-label="booking action">
+          <div>
+            <div class="ap-price-kicker" lang-key="ap-price-kicker">رسوم الكشف التخصصي</div>
+            <div class="ap-price-val"><span class="ap-price-num">500</span><span class="ap-price-cur" lang-key="ap-egp">جنيه مصري</span></div>
+            <div class="ap-price-note" lang-key="ap-price-note">يتم تأكيد الموعد من فريق الاستقبال</div>
+          </div>
+          <div class="ap-price-icon"><span class="material-symbols-outlined">payments</span></div>
+        </section> -->
+
+        <div class="ap-actions">
+          <button type="button" class="ap-btn-primary" id="ap-submit">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span lang-key="ap-confirm-booking">تأكيد طلب الحجز</span>
+          </button>
+          <a class="ap-btn-wa" href="https://wa.me/201091966224?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9%20%D8%AF.%20%D9%83%D8%B1%D9%8A%D9%85%20%D8%B2%D8%A7%D9%87%D8%B1%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF" target="_blank" rel="noopener">
+            <span class="material-symbols-outlined">chat</span>
+            <span lang-key="ap-wa-book">أو احجز مباشرة عبر واتساب</span>
+          </a>
         </div>
+
       </div>
-    </div>
+    </main>
   </div>
+
   <script src="js/nav_and_footer_add.js" type="module"></script>
   <script src="js/build_navbar.js" type="module"></script>
   <script src="js/mobile_nav_fns.js" type="module"></script>
   <script src="js/contact.js" type="module"></script>
   <script src="js/footer.js" type="module"></script>
-  <script src="js/flip_calender.js" type="module"></script>
-  <script src="js/calender_update_module.js" type="module"></script>
-  <script src="js/book_appointment.js" type="module"></script>
+  <script src="js/appointment_booking.js" type="module"></script>
   <script src="localization.js" type="module"></script>
 </body>
 

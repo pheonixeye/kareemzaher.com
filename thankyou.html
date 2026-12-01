@@ -3,17 +3,16 @@
 
 <head>
   <!--**META-TAGS-->
-  <meta name="description" content="تم حجز موعدكم بنجاح. سيتم التأكيد عبر الرسائل النصية. شكراً لاختياركم عيادة د. كريم زاهر." />
+  <meta name="description" content="تم استلام طلب الحجز. سيتم التأكيد عبر فريق الاستقبال. شكراً لاختياركم عيادة د. كريم زاهر." />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>د. كريم زاهر | شكرا لحجزكم</title>
+  <title>د. كريم زاهر | تأكيد الحجز</title>
   <link rel="canonical" href="https://www.kareemzaher.com/thankyou" />
   <meta name="robots" content="noindex, nofollow" />
 
-
   <!-- Open Graph Meta Tags - Arabic -->
-  <meta property="og:title" content="شكراً لحجز موعدكم - عيادة د. كريم زاهر" />
-  <meta property="og:description" content="تم حجز موعدكم بنجاح. سيتم التأكيد عبر الرسائل النصية." />
+  <meta property="og:title" content="تأكيد حجز موعد - عيادة د. كريم زاهر" />
+  <meta property="og:description" content="تم استلام طلب الحجز. سيتم التأكيد عبر فريق الاستقبال." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.kareemzaher.com/thankyou" />
   <meta property="og:image" content="https://www.kareemzaher.com/images_webp/doctor.webp" />
@@ -21,8 +20,8 @@
 
   <!-- Twitter Card - Arabic -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="شكراً لحجز موعدكم - عيادة د. كريم زاهر" />
-  <meta name="twitter:description" content="تم حجز موعدكم بنجاح." />
+  <meta name="twitter:title" content="تأكيد حجز موعد - عيادة د. كريم زاهر" />
+  <meta name="twitter:description" content="تم استلام طلب الحجز بنجاح." />
   <meta name="twitter:image" content="https://www.kareemzaher.com/images_webp/doctor.webp" />
 
   <!-- Schema.org JSON-LD - Conversion Page -->
@@ -30,7 +29,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "شكراً لحجز موعدكم",
+    "name": "تأكيد حجز موعد",
     "description": "تأكيد حجز موعد مع د. كريم زاهر - طبيب مسالك بولية وذكورة",
     "url": "https://www.kareemzaher.com/thankyou"
   }
@@ -67,6 +66,7 @@
   <link rel="stylesheet" href="styles/page_content.css" />
   <link rel="stylesheet" href="styles/floating_btn.css" />
   <link rel="stylesheet" href="styles/breadcrumb.css" />
+  <link rel="stylesheet" href="styles/thankyou_page.css" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
 
   <!-- Google tag (gtag.js) -->
@@ -75,7 +75,6 @@
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'AW-650293587');
   </script>
   <!-- Event snippet for Contact conversion page -->
@@ -85,7 +84,8 @@
   <!-- Google Fonts Preconnect & Cairo Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
 </head>
 
 <body id="thankyou-id">
@@ -93,18 +93,175 @@
     <nav class="breadcrumb">
       <a href="index.html" lang-key="Home">الرئيسية</a> &gt; <a href="appointments.html" lang-key="Appointments">حجز موعد</a> &gt; <span lang-key="Booking Complete">تأكيد الحجز</span>
     </nav>
-    <h2 lang-key="thank-you">نشكركم علي الحجز بعيادة د / كريم زاهر</h2>
-    <br />
-    <h4 lang-key="booking-confirmed" style="text-align: center;">
-      سيتم تأكيد الحجز بواسطة فريق الريسبشن او يمكنم التواصل معنا عن طريق الواتس اب
-    </h4>
-    <br />
-    <h5 lang-key="nice-day" style="text-align: center;">نتمني لكم يوما سعيدا</h5>
-    <br />
-    <button type="button" class="btn-hero book-appointment" onclick="window.location = '/';" lang-key="Home">
-      الرئيسية
-    </button>
-    <br />
+
+    <main class="ty-shell">
+      <!-- Success hero -->
+      <section class="ty-card ty-success" aria-labelledby="ty-title">
+        <div class="ty-success-inner">
+          <div class="ty-check-wrap">
+            <div class="ty-check"><span class="material-symbols-outlined">check_circle</span></div>
+            <span class="ty-check-badge"><span class="material-symbols-outlined">verified_user</span></span>
+          </div>
+          <h1 id="ty-title" class="ty-title" lang-key="ty-title">تم استلام طلب الحجز بنجاح</h1>
+          <p class="ty-lead" lang-key="ty-lead">سيتواصل معك فريق الاستقبال لتأكيد الموعد النهائي. يمكنك أيضاً التواصل معنا مباشرة عبر واتساب.</p>
+          <div class="ty-ref">
+            <span class="ty-ref-label" lang-key="ty-ref-label">رقم الطلب:</span>
+            <span class="ty-ref-code" id="ty-ref-code">#KZ-000000</span>
+            <button type="button" class="ty-copy" id="ty-copy" aria-label="نسخ رقم الطلب"><span class="material-symbols-outlined">content_copy</span></button>
+          </div>
+          <div class="ty-toast" id="ty-copy-toast" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- Booking summary ticket -->
+      <section class="ty-card ty-ticket" aria-labelledby="ty-summary-title">
+        <div class="ty-ticket-head">
+          <div class="ty-ticket-head-left">
+            <span class="material-symbols-outlined">confirmation_number</span>
+            <div>
+              <span class="ty-ticket-kicker" lang-key="ty-ticket-kicker">ملخص طلب الحجز</span>
+              <h2 id="ty-summary-title" lang-key="ty-ticket-title">تفاصيل الموعد المطلوب</h2>
+            </div>
+          </div>
+          <span class="ty-status"><span class="ty-status-dot"></span><span lang-key="ty-status-pending">قيد التأكيد</span></span>
+        </div>
+
+        <div class="ty-doctor">
+          <img class="ty-doc-img" src="images_webp/doctor.webp" alt="د. كريم زاهر" width="64" height="64" />
+          <div>
+            <p class="ty-doc-name"><span lang-key="docname">د. كريم زاهر</span> <span class="material-symbols-outlined">stars</span></p>
+            <p class="ty-doc-role" lang-key="ty-doc-role">استشاري جراحة المسالك البولية والذكورة</p>
+            <span class="ty-doc-chip" lang-key="ap-doc-eau">عضو الجمعية الأوروبية لجراحة المسالك البولية (EAU)</span>
+          </div>
+        </div>
+
+        <div class="ty-divider"><span class="ty-divider-line"></span></div>
+
+        <div class="ty-details">
+          <div class="ty-detail-grid">
+            <div>
+              <span class="ty-detail-k" lang-key="ty-detail-date">التاريخ واليوم</span>
+              <div class="ty-detail-v"><span class="material-symbols-outlined">calendar_today</span><span id="ty-date">—</span></div>
+            </div>
+            <div>
+              <span class="ty-detail-k" lang-key="ty-detail-time">الوقت المطلوب</span>
+              <div class="ty-detail-v cyan"><span class="material-symbols-outlined">schedule</span><span id="ty-time">—</span></div>
+              <span class="ty-detail-sub" lang-key="ty-arrive-early">(يرجى الحضور قبل 10 دقائق)</span>
+            </div>
+          </div>
+          <div class="ty-detail-grid">
+            <div>
+              <span class="ty-detail-k" lang-key="ty-detail-patient">اسم المريض</span>
+              <div class="ty-detail-v"><span id="ty-patient">—</span></div>
+              <span class="ty-detail-sub muted" id="ty-phone-display"></span>
+            </div>
+            <div>
+              <span class="ty-detail-k" lang-key="ty-detail-type">نوع الزيارة</span>
+              <div class="ty-detail-v"><span id="ty-type">—</span></div>
+              <span class="ty-detail-sub muted" id="ty-specialty">—</span>
+            </div>
+          </div>
+          <!-- <div class="ty-finance">
+            <div class="ty-finance-left">
+              <span class="material-symbols-outlined">payments</span>
+              <div>
+                <div class="ty-finance-title" lang-key="ty-fee-title">رسوم الكشف: 500 جنيه مصري</div>
+                <div class="ty-finance-sub" lang-key="ty-fee-sub">تُدفع في العيادة عند الحضور</div>
+              </div>
+            </div>
+            <span class="ty-paid" lang-key="ty-unpaid">غير مدفوع</span>
+          </div> -->
+        </div>
+      </section>
+
+      <!-- Quick actions -->
+      <div class="ty-actions">
+        <a class="ty-action" id="ty-wa-confirm" href="https://wa.me/201091966224" target="_blank" rel="noopener">
+          <span class="ty-action-icon green"><span class="material-symbols-outlined">chat</span></span>
+          <span lang-key="ty-action-wa">تأكيد عبر واتساب</span>
+        </a>
+        <a class="ty-action" href="tel:01091966224">
+          <span class="ty-action-icon"><span class="material-symbols-outlined">call</span></span>
+          <span lang-key="ty-action-call">اتصال بالعيادة</span>
+        </a>
+        <a class="ty-action" href="https://www.google.com/maps/place/%D8%AF+%2F+%D9%83%D8%B1%D9%8A%D9%85+%D8%B2%D8%A7%D9%87%D8%B1+-+%D8%A7%D8%AE%D8%B5%D8%A7%D8%A6%D9%8A+%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9+%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D9%84%D9%83+%D8%A7%D9%84%D8%A8%D9%88%D9%84%D9%8A%D8%A9+%D9%88+%D8%A7%D9%84%D8%B0%D9%83%D9%88%D8%B1%D8%A9+%D9%88+%D8%A7%D9%84%D8%B9%D9%82%D9%85%E2%80%AD/@29.969841,31.316117,17z/data=!4m6!3m5!1s0x145839cdf3fc8a2d:0x7f601d548cf1ffd4!8m2!3d29.9698406!4d31.3161166!16s%2Fg%2F11jk_pgwdh?hl=ar&entry=ttu" target="_blank" rel="noopener">
+          <span class="ty-action-icon"><span class="material-symbols-outlined">location_on</span></span>
+          <span lang-key="ty-action-map">موقع العيادة</span>
+        </a>
+      </div>
+      <div class="ty-general-toast" id="ty-general-toast"></div>
+
+      <!-- Preparation instructions -->
+      <section class="ty-card" style="padding:16px;" aria-labelledby="ty-prep-title">
+        <div class="ty-section-head">
+          <div class="ty-section-icon cyan"><span class="material-symbols-outlined">medical_information</span></div>
+          <div>
+            <h2 id="ty-prep-title" class="ty-section-title" lang-key="ty-prep-title">إرشادات قبل الزيارة</h2>
+            <p class="ty-section-sub" lang-key="ty-prep-sub">لضمان كشف دقيق وسريع</p>
+          </div>
+        </div>
+        <div class="ty-inst-list">
+          <div class="ty-inst">
+            <span class="material-symbols-outlined">folder_shared</span>
+            <div>
+              <h4 lang-key="ty-inst1-title">أحضر التقارير السابقة</h4>
+              <p lang-key="ty-inst1-desc">أي تحاليل، أشعة، سونار، أو تقارير عمليات سابقة متعلقة بالحالة.</p>
+            </div>
+          </div>
+          <div class="ty-inst">
+            <span class="material-symbols-outlined">schedule</span>
+            <div>
+              <h4 lang-key="ty-inst2-title">الحضور المبكر</h4>
+              <p lang-key="ty-inst2-desc">الوصول قبل الموعد بـ 10 دقائق لإتمام بيانات الاستقبال.</p>
+            </div>
+          </div>
+          <div class="ty-inst">
+            <span class="material-symbols-outlined">lock</span>
+            <div>
+              <h4 lang-key="ty-inst3-title">خصوصية تامة</h4>
+              <p lang-key="ty-inst3-desc">جميع بياناتك الطبية والاستشارة تتم بسرية كاملة.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Location -->
+      <section class="ty-card" style="padding:16px;" aria-labelledby="ty-loc-title">
+        <div class="ty-section-head">
+          <div class="ty-section-icon primary"><span class="material-symbols-outlined">location_on</span></div>
+          <div>
+            <h2 id="ty-loc-title" class="ty-section-title" lang-key="ap-loc-title">موقع العيادة</h2>
+            <p class="ty-section-sub" lang-key="ty-loc-sub">زهراء المعادي - القاهرة</p>
+          </div>
+        </div>
+        <div class="ty-loc-box">
+          <span class="material-symbols-outlined">apartment</span>
+          <div>
+            <p class="ty-loc-name" lang-key="ty-clinic-name">عيادة د. كريم زاهر</p>
+            <p class="ty-loc-addr" lang-key="address-data">زهراء المعادي - الشطر الثالث عشر - برج الندي - الدور الاول</p>
+          </div>
+        </div>
+        <iframe class="ty-map" title="clinic location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3456.333464319708!2d31.313541674747775!3d29.969845222102883!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x145839cdf3fc8a2d%3A0x7f601d548cf1ffd4!2z2K8gLyDZg9ix2YrZhSDYstin2YfYsSAtINin2K7Ytdin2KbZiiDYrNix2KfYrdipINin2YTZhdiz2KfZhNmDINin2YTYqNmI2YTZitipINmIINin2YTYsNmD2YjYsdipINmIINin2YTYudmC2YU!5e0!3m2!1sen!2seg!4v1688337423723!5m2!1sen!2seg"></iframe>
+        <div class="ty-contact-row">
+          <a class="ty-contact-btn call" href="tel:01091966224"><span class="material-symbols-outlined">call</span><span>01091966224</span></a>
+          <a class="ty-contact-btn wa" href="https://wa.me/201091966224" target="_blank" rel="noopener"><span class="material-symbols-outlined">chat</span><span lang-key="ty-whatsapp">واتساب</span></a>
+        </div>
+      </section>
+
+      <!-- Policy / next steps -->
+      <section class="ty-card ty-policy">
+        <span class="material-symbols-outlined">info</span>
+        <div style="flex:1;">
+          <h3 lang-key="ty-policy-title">سياسة التعديل والإلغاء</h3>
+          <p lang-key="ty-policy-desc">يمكنك تعديل الموعد أو إلغاؤه بالتواصل مع فريق الاستقبال عبر الهاتف أو واتساب قبل الموعد بوقت كافٍ.</p>
+          <div class="ty-nav-row">
+            <a class="ty-nav-btn primary" href="appointments.html" lang-key="ty-edit-booking">تعديل / حجز موعد آخر</a>
+            <a class="ty-nav-btn ghost" href="index.html" lang-key="Home">الرئيسية</a>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script src="js/nav_and_footer_add.js" type="module"></script>
@@ -112,6 +269,7 @@
   <script src="js/mobile_nav_fns.js" type="module"></script>
   <script src="js/contact.js" type="module"></script>
   <script src="js/footer.js" type="module"></script>
+  <script src="js/thankyou_booking.js" type="module"></script>
   <script src="localization.js" type="module"></script>
 </body>
 

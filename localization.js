@@ -41,6 +41,12 @@ function buildArCache() {
       arCache[key] = el.innerText || el.textContent;
     }
   });
+  document.querySelectorAll("[lang-key-placeholder]").forEach((el) => {
+    const key = el.getAttribute("lang-key-placeholder");
+    if (key && !arCache[`__ph__${key}`]) {
+      arCache[`__ph__${key}`] = el.getAttribute("placeholder") || "";
+    }
+  });
 }
 
 // ─── Translation ───────────────────────────────────────────────────────────────
@@ -50,10 +56,15 @@ function translateElement(element) {
   if (translation !== undefined) {
     element.innerText = translation;
   }
+
+  const phKey = element.getAttribute("lang-key-placeholder");
+  if (phKey && translations[phKey] !== undefined) {
+    element.setAttribute("placeholder", translations[phKey]);
+  }
 }
 
 function translatePage() {
-  document.querySelectorAll("[lang-key]").forEach(translateElement);
+  document.querySelectorAll("[lang-key], [lang-key-placeholder]").forEach(translateElement);
 }
 
 // Restore Arabic text from the in-memory cache (no network call needed)
@@ -64,6 +75,16 @@ function restoreArabic() {
       el.innerText = arCache[key];
     }
   });
+  document.querySelectorAll("[lang-key-placeholder]").forEach((el) => {
+    const key = el.getAttribute("lang-key-placeholder");
+    if (arCache[`__ph__${key}`] !== undefined) {
+      elementPlaceholderSet(el, arCache[`__ph__${key}`]);
+    }
+  });
+}
+
+function elementPlaceholderSet(el, value) {
+  el.setAttribute("placeholder", value);
 }
 
 // ─── Core setLocale ────────────────────────────────────────────────────────────
