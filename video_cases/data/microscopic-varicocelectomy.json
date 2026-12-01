@@ -1,0 +1,100 @@
+{
+  "slug": "microscopic-varicocelectomy",
+  "youtubeId": "A7Evh5_xoHU",
+  "youtubeUrl": "https://www.youtube.com/watch?v=A7Evh5_xoHU",
+  "thumbnail": "images_webp/0.webp",
+  "category": {
+    "ar": "الذكورة والعقم",
+    "en": "Andrology & Infertility"
+  },
+  "datePublished": "2026-05-10",
+  "featured": true,
+  "ar": {
+    "title": "تصحيح دوالي الخصية بالميكروسكوب الجراحي",
+    "shortDescription": "شرح مبسط لخطوات عملية دوالي الخصية بالميكروسكوب، وكيف تساعد التقنية الدقيقة في الحفاظ على الشرايين والأوعية الليمفاوية.",
+    "description": "دوالي الخصية من الأسباب الشائعة لألم الخصية وتأخر الإنجاب عند بعض الرجال. في هذه الحالة المصورة نشرح كيفية التعامل مع دوالي الخصية باستخدام الميكروسكوب الجراحي لتكبير الحقل الجراحي بدقة، مع الحرص على ربط الأوردة المتوسعة فقط والحفاظ على الشريان الخصيوي والأوعية الليمفاوية قدر الإمكان.",
+    "procedure": "Microscopic Subinguinal Varicocelectomy",
+    "duration": "03:20",
+    "tags": [
+      "دوالي الخصية",
+      "ميكروسكوب جراحي",
+      "تأخر الإنجاب"
+    ],
+    "facts": [
+      {
+        "label": "التقنية",
+        "value": "ميكروسكوب جراحي"
+      },
+      {
+        "label": "التخدير",
+        "value": "حسب تقييم الحالة"
+      },
+      {
+        "label": "الإقامة",
+        "value": "غالباً إجراء يومي"
+      },
+      {
+        "label": "المتابعة",
+        "value": "حسب خطة د. كريم زاهر"
+      }
+    ],
+    "steps": [
+      {
+        "title": "التقييم قبل الإجراء",
+        "body": "يشمل الفحص السريري، السونار الدوبلكس، وتحليل السائل المنوي عند الحاجة لتحديد مدى تأثير الدوالي ووضع الخطة المناسبة."
+      },
+      {
+        "title": "الربط الميكروسكوبي الدقيق",
+        "body": "يتم تكبير الأوعية الدقيقة تحت الميكروسكوب لتمييز الأوردة المتوسعة وربطها مع الحفاظ على الشرايين والأوعية الليمفاوية."
+      },
+      {
+        "title": "المتابعة بعد الجراحة",
+        "body": "تتم المتابعة في العيادة لتقييم التعافي، وتحسن الأعراض، ومتابعة مؤشرات السائل المنوي عند الحاجة."
+      }
+    ]
+  },
+  "en": {
+    "title": "Microscopic Varicocelectomy",
+    "shortDescription": "A simplified walkthrough of microscopic varicocele repair and how precise magnification helps preserve arteries and lymphatics.",
+    "description": "Varicocele is a common cause of scrotal pain and may contribute to male infertility in selected patients. This video case explains how microscopic subinguinal varicocelectomy uses surgical magnification to identify and ligate dilated veins while preserving the testicular artery and lymphatic vessels whenever possible.",
+    "procedure": "Microscopic Subinguinal Varicocelectomy",
+    "duration": "03:20",
+    "tags": [
+      "Varicocele",
+      "Surgical Microscope",
+      "Male Infertility"
+    ],
+    "facts": [
+      {
+        "label": "Technique",
+        "value": "Surgical microscope"
+      },
+      {
+        "label": "Anesthesia",
+        "value": "Based on case assessment"
+      },
+      {
+        "label": "Stay",
+        "value": "Often day procedure"
+      },
+      {
+        "label": "Follow-up",
+        "value": "Per Dr. Kareem Zaher plan"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pre-procedure assessment",
+        "body": "Includes clinical exam, Doppler ultrasound, and semen analysis when needed to assess impact and plan treatment."
+      },
+      {
+        "title": "Precise microscopic ligation",
+        "body": "Under magnification, dilated veins are identified and ligated while preserving arteries and lymphatics."
+      },
+      {
+        "title": "Post-operative follow-up",
+        "body": "Follow-up visits assess recovery, symptom improvement, and semen parameters when indicated."
+      }
+    ]
+  }
+}

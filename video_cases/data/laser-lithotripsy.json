@@ -1,0 +1,100 @@
+{
+  "slug": "laser-lithotripsy",
+  "youtubeId": "RlhoCm98Gzs",
+  "youtubeUrl": "https://www.youtube.com/watch?v=RlhoCm98Gzs",
+  "thumbnail": "images_webp/1.webp",
+  "category": {
+    "ar": "حصوات المسالك البولية",
+    "en": "Urinary Stones"
+  },
+  "datePublished": "2026-05-12",
+  "featured": true,
+  "ar": {
+    "title": "تفتيت حصوات الحالب بالليزر المرن",
+    "shortDescription": "حالة مصورة توضح استخدام منظار الحالب المرن وليزر الهولميوم لتفتيت الحصوات بدقة دون جروح خارجية.",
+    "description": "حصوات الحالب والكلى قد تسبب مغصاً شديداً أو انسداداً في مجرى البول. في هذه الحالة المصورة نعرض مبدأ تفتيت الحصوات بالمنظار المرن وليزر الهولميوم، وهي تقنية تهدف إلى الوصول للحصوة من المسالك الطبيعية وتفتيتها إلى أجزاء صغيرة مع تقليل الحاجة للجراحة المفتوحة.",
+    "procedure": "Flexible Ureteroscopy & Holmium Laser Lithotripsy",
+    "duration": "04:05",
+    "tags": [
+      "حصوات الحالب",
+      "ليزر هولميوم",
+      "منظار مرن"
+    ],
+    "facts": [
+      {
+        "label": "التقنية",
+        "value": "منظار مرن + ليزر هولميوم"
+      },
+      {
+        "label": "المدخل",
+        "value": "عبر المسالك الطبيعية"
+      },
+      {
+        "label": "الهدف",
+        "value": "تفتيت الحصوة بدقة"
+      },
+      {
+        "label": "المتابعة",
+        "value": "سونار/أشعة حسب الحالة"
+      }
+    ],
+    "steps": [
+      {
+        "title": "تحديد مكان وحجم الحصوة",
+        "body": "يتم التقييم بالأشعة أو السونار والتحاليل اللازمة لتحديد حجم الحصوة وموقعها والخطة الأنسب."
+      },
+      {
+        "title": "التفتيت بالليزر",
+        "body": "يتم إدخال المنظار المرن عبر المسالك الطبيعية والوصول للحصوة، ثم استخدام الليزر لتفتيتها إلى أجزاء صغيرة."
+      },
+      {
+        "title": "متابعة خروج الحصوات",
+        "body": "بعد الإجراء يتم متابعة تحسن الأعراض والتأكد من نظافة المسالك البولية حسب تقييم الطبيب."
+      }
+    ]
+  },
+  "en": {
+    "title": "Flexible Ureteroscopic Laser Lithotripsy",
+    "shortDescription": "A video case showing flexible ureteroscopy and Holmium laser for precise stone fragmentation without external incisions.",
+    "description": "Ureteral and kidney stones can cause severe colic or urinary obstruction. This case demonstrates the principle of flexible ureteroscopy with Holmium laser lithotripsy, aiming to reach the stone through the natural urinary tract and fragment it into small pieces while reducing the need for open surgery.",
+    "procedure": "Flexible Ureteroscopy & Holmium Laser Lithotripsy",
+    "duration": "04:05",
+    "tags": [
+      "Ureteral Stone",
+      "Holmium Laser",
+      "Flexible Ureteroscopy"
+    ],
+    "facts": [
+      {
+        "label": "Technique",
+        "value": "Flexible scope + Holmium laser"
+      },
+      {
+        "label": "Access",
+        "value": "Natural urinary tract"
+      },
+      {
+        "label": "Goal",
+        "value": "Precise stone fragmentation"
+      },
+      {
+        "label": "Follow-up",
+        "value": "Ultrasound/imaging as needed"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Stone assessment",
+        "body": "Imaging and labs are used to determine stone size, location, and the most appropriate plan."
+      },
+      {
+        "title": "Laser fragmentation",
+        "body": "A flexible scope reaches the stone through the natural tract, and laser energy fragments it into small pieces."
+      },
+      {
+        "title": "Post-procedure follow-up",
+        "body": "Symptoms and stone clearance are monitored after the procedure based on clinical assessment."
+      }
+    ]
+  }
+}

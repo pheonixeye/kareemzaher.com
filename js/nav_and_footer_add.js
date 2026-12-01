@@ -4,6 +4,7 @@ const navPagesIds = [
   "#appointments-id",
   "#services-id",
   "#articles-id",
+  // "#video-cases-id",
   "#reviews-id",
   "#erection-test-id",
   "#thankyou-id",

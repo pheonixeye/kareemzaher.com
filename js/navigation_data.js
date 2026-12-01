@@ -14,6 +14,8 @@ const reviewsIcon = `<svg ${iconAttrs}><path d="m12 3.5 2.6 5.27 5.82.85-4.21 4.
 
 const testIcon = `<svg ${iconAttrs}><path d="M3 12h4l2-6 4 12 2-6h6" /></svg>`;
 
+// const videoCasesIcon = `<svg ${iconAttrs}><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" /><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none" /></svg>`;
+
 class NavData {
   constructor(text, link, id, arText, icon, shortArText) {
     this.text = text;
@@ -52,6 +54,14 @@ const navData = [
     articlesIcon,
     "مقالات"
   ),
+  // new NavData(
+  //   "Video-Cases",
+  //   `${url}/video_cases/`,
+  //   "video-cases-id",
+  //   "حالات مصورة",
+  //   videoCasesIcon,
+  //   "فيديو"
+  // ),
   new NavData(
     "Reviews",
     `${url}/reviews.html`,

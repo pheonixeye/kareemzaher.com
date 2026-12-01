@@ -272,12 +272,20 @@ function generateSitemap(articles) {
     { loc: "/appointments.html", changefreq: "weekly", priority: "1.00" },
     { loc: "/services.html", changefreq: "monthly", priority: "0.90" },
     { loc: "/articles.html", changefreq: "weekly", priority: "0.90" },
+    { loc: "/video_cases/", changefreq: "weekly", priority: "0.85" },
   ];
 
   // Trailing static pages
   const trailingPages = [
     { loc: "/reviews.html", changefreq: "weekly", priority: "0.80" },
     { loc: "/erection_test.html", changefreq: "monthly", priority: "0.70" },
+  ];
+
+  const videoCasePages = [
+    { loc: "/video_cases/microscopic-varicocelectomy/", changefreq: "monthly", priority: "0.80" },
+    { loc: "/video_cases/laser-lithotripsy/", changefreq: "monthly", priority: "0.80" },
+    { loc: "/video_cases/turbt/", changefreq: "monthly", priority: "0.80" },
+    { loc: "/video_cases/penile-prosthesis/", changefreq: "monthly", priority: "0.80" },
   ];
 
   // Individual service detail pages (one per service)
@@ -339,6 +347,14 @@ function generateSitemap(articles) {
     <priority>${staticPages[3].priority}</priority>
   </url>
 
+  <!-- Video Cases Page -->
+  <url>
+    <loc>${SITE_URL}${staticPages[4].loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${staticPages[4].changefreq}</changefreq>
+    <priority>${staticPages[4].priority}</priority>
+  </url>
+
   <!-- Article Pages -->`;
 
   for (const article of articles) {
@@ -353,7 +369,17 @@ function generateSitemap(articles) {
   </url>`;
   }
 
+  const videoCaseXml = videoCasePages.map((page) => `
+  <url>
+    <loc>${SITE_URL}${page.loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${page.changefreq}</changefreq>
+    <priority>${page.priority}</priority>
+  </url>`).join("");
+
   xml += `
+
+  <!-- Video Case Detail Pages -->${videoCaseXml}
 
   <!-- Reviews Page -->
   <url>

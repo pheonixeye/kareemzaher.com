@@ -575,7 +575,7 @@
   "ap-privacy": "100% medical privacy & confidentiality | Your data is protected",
   "ap-private-clinic": "Private clinic",
   "ap-doc-kicker": "Consultant Urologist & Andrologist",
-  "ap-doc-sub": "Master's in Urology - Al-Azhar / Kasr Al-Ainy",
+  "ap-doc-sub": "Master's in Urology - Al-Azhar University",
   "ap-doc-eau": "Member of the European Association of Urology (EAU)",
   "ap-step1": "Visit type",
   "ap-step2": "Date & time",
@@ -644,5 +644,7 @@
   "ty-whatsapp": "WhatsApp",
   "ty-policy-title": "Rescheduling & cancellation policy",
   "ty-policy-desc": "You can reschedule or cancel by contacting the reception team via phone or WhatsApp well before the appointment.",
-  "ty-edit-booking": "Reschedule / book another"
+  "ty-edit-booking": "Reschedule / book another",
+  "Video-Cases": "Video Cases",
+  "video-cases": "Video Cases"
 }

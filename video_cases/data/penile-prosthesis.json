@@ -1,0 +1,100 @@
+{
+  "slug": "penile-prosthesis",
+  "youtubeId": "oj-C8jyW418",
+  "youtubeUrl": "https://www.youtube.com/watch?v=oj-C8jyW418",
+  "thumbnail": "images_webp/3.webp",
+  "category": {
+    "ar": "جراحة الذكورة",
+    "en": "Andrology Surgery"
+  },
+  "datePublished": "2026-05-16",
+  "featured": false,
+  "ar": {
+    "title": "زراعة دعامة القضيب الهيدروليكية",
+    "shortDescription": "نظرة تعليمية مبسطة على دعامة الانتصاب الهيدروليكية ودورها في علاج ضعف الانتصاب الشديد عند عدم الاستجابة للعلاجات الأخرى.",
+    "description": "دعامة الانتصاب هي خيار جراحي يُناقش مع بعض المرضى الذين يعانون من ضعف انتصاب شديد لم يستجب للعلاجات الدوائية أو غير الجراحية. يوضح هذا الفيديو التعليمي فكرة الدعامة الهيدروليكية ومكوناتها العامة وكيف يمكن أن تساعد في استعادة الوظيفة الجنسية بشكل يعتمد على تقييم الحالة واختيار النوع المناسب.",
+    "procedure": "Penile Prosthesis Implant",
+    "duration": "04:30",
+    "tags": [
+      "دعامة الانتصاب",
+      "ضعف الانتصاب",
+      "جراحة الذكورة"
+    ],
+    "facts": [
+      {
+        "label": "الخيار العلاجي",
+        "value": "للحالات المختارة"
+      },
+      {
+        "label": "الهدف",
+        "value": "استعادة وظيفة الانتصاب"
+      },
+      {
+        "label": "القرار",
+        "value": "بعد تقييم شامل"
+      },
+      {
+        "label": "المتابعة",
+        "value": "تعليمات ما بعد الجراحة"
+      }
+    ],
+    "steps": [
+      {
+        "title": "التقييم الشامل",
+        "body": "يتم تقييم سبب ضعف الانتصاب، التاريخ الطبي، والاستجابة للعلاجات السابقة قبل مناقشة خيار الدعامة."
+      },
+      {
+        "title": "اختيار الدعامة المناسبة",
+        "body": "يتم شرح أنواع الدعامات والمزايا والاعتبارات لكل نوع لاختيار الأنسب حسب حالة المريض."
+      },
+      {
+        "title": "المتابعة والتدريب",
+        "body": "بعد الجراحة يحصل المريض على تعليمات التعافي وكيفية استخدام الدعامة والمتابعة مع الطبيب."
+      }
+    ]
+  },
+  "en": {
+    "title": "Inflatable Penile Prosthesis Implant",
+    "shortDescription": "A simplified educational overview of inflatable penile prosthesis and its role in severe erectile dysfunction when other treatments fail.",
+    "description": "Penile prosthesis is a surgical option discussed with selected patients who have severe erectile dysfunction not responding to medical or non-surgical treatments. This educational video explains the general concept of inflatable penile prosthesis, its components, and how it can help restore sexual function based on proper case assessment and device selection.",
+    "procedure": "Penile Prosthesis Implant",
+    "duration": "04:30",
+    "tags": [
+      "Penile Implant",
+      "Erectile Dysfunction",
+      "Andrology Surgery"
+    ],
+    "facts": [
+      {
+        "label": "Treatment option",
+        "value": "For selected cases"
+      },
+      {
+        "label": "Goal",
+        "value": "Restore erectile function"
+      },
+      {
+        "label": "Decision",
+        "value": "After comprehensive assessment"
+      },
+      {
+        "label": "Follow-up",
+        "value": "Post-operative guidance"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Comprehensive assessment",
+        "body": "Cause of erectile dysfunction, medical history, and response to previous treatments are evaluated before considering an implant."
+      },
+      {
+        "title": "Choosing the right device",
+        "body": "Implant types, benefits, and considerations are discussed to select the most suitable option for the patient."
+      },
+      {
+        "title": "Follow-up and training",
+        "body": "After surgery, patients receive recovery instructions, device-use guidance, and follow-up with the physician."
+      }
+    ]
+  }
+}

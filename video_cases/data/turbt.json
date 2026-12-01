@@ -1,0 +1,100 @@
+{
+  "slug": "turbt",
+  "youtubeId": "JIu6tK6jZx8",
+  "youtubeUrl": "https://www.youtube.com/watch?v=JIu6tK6jZx8",
+  "thumbnail": "images_webp/5.webp",
+  "category": {
+    "ar": "أورام المثانة",
+    "en": "Bladder Tumors"
+  },
+  "datePublished": "2026-05-14",
+  "featured": false,
+  "ar": {
+    "title": "استئصال أورام المثانة بالمنظار (TURBT)",
+    "shortDescription": "شرح مصور لإجراء استئصال ورم المثانة بالمنظار ودوره في التشخيص والعلاج الأولي.",
+    "description": "استئصال ورم المثانة بالمنظار (TURBT) هو إجراء أساسي لتشخيص وعلاج أورام المثانة السطحية. يتم خلاله إدخال منظار عبر مجرى البول للوصول إلى المثانة واستئصال الورم وإرساله للفحص الباثولوجي لتحديد نوع الورم ودرجته والخطة العلاجية المناسبة.",
+    "procedure": "Transurethral Resection of Bladder Tumor (TURBT)",
+    "duration": "03:45",
+    "tags": [
+      "ورم المثانة",
+      "منظار المثانة",
+      "TURBT"
+    ],
+    "facts": [
+      {
+        "label": "التقنية",
+        "value": "منظار بولي عبر الإحليل"
+      },
+      {
+        "label": "الهدف",
+        "value": "استئصال الورم + عينة للفحص"
+      },
+      {
+        "label": "التخدير",
+        "value": "حسب تقييم الحالة"
+      },
+      {
+        "label": "المتابعة",
+        "value": "حسب نتيجة الباثولوجي"
+      }
+    ],
+    "steps": [
+      {
+        "title": "التشخيص والتقييم",
+        "body": "يتم تقييم الحالة بالفحص السريري والأشعة والمنظار عند الحاجة لتحديد موقع الورم وحجمه."
+      },
+      {
+        "title": "استئصال الورم بالمنظار",
+        "body": "يتم استئصال الورم بعناية عبر منظار المثانة مع أخذ عينات مناسبة للفحص الباثولوجي."
+      },
+      {
+        "title": "الخطة بعد النتيجة",
+        "body": "تُحدد خطة المتابعة أو العلاج الإضافي بناءً على نتيجة التحليل الباثولوجي وتقييم د. كريم زاهر."
+      }
+    ]
+  },
+  "en": {
+    "title": "Transurethral Resection of Bladder Tumor (TURBT)",
+    "shortDescription": "A video explanation of TURBT and its role in diagnosis and initial management of bladder tumors.",
+    "description": "Transurethral resection of bladder tumor (TURBT) is a key procedure for diagnosing and treating superficial bladder tumors. A scope is passed through the urethra to access the bladder, resect the tumor, and send tissue for pathology to determine tumor type, grade, and the appropriate treatment plan.",
+    "procedure": "Transurethral Resection of Bladder Tumor (TURBT)",
+    "duration": "03:45",
+    "tags": [
+      "Bladder Tumor",
+      "Cystoscopy",
+      "TURBT"
+    ],
+    "facts": [
+      {
+        "label": "Technique",
+        "value": "Transurethral endoscopy"
+      },
+      {
+        "label": "Goal",
+        "value": "Resection + pathology sample"
+      },
+      {
+        "label": "Anesthesia",
+        "value": "Based on case assessment"
+      },
+      {
+        "label": "Follow-up",
+        "value": "Based on pathology result"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Diagnosis and assessment",
+        "body": "Clinical evaluation, imaging, and cystoscopy when needed help determine tumor location and size."
+      },
+      {
+        "title": "Endoscopic tumor resection",
+        "body": "The tumor is carefully resected through the cystoscope, and appropriate samples are sent for pathology."
+      },
+      {
+        "title": "Plan after pathology",
+        "body": "Follow-up or additional treatment is planned based on pathology results and Dr. Kareem Zaher's assessment."
+      }
+    ]
+  }
+}

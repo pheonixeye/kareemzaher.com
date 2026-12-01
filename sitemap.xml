@@ -4,7 +4,7 @@
   <!-- Home Page -->
   <url>
     <loc>https://www.kareemzaher.com/</loc>
-    <lastmod>2026-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
@@ -12,7 +12,7 @@
   <!-- Appointment Booking Page -->
   <url>
     <loc>https://www.kareemzaher.com/appointments.html</loc>
-    <lastmod>2026-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
@@ -20,7 +20,7 @@
   <!-- Services Page -->
   <url>
     <loc>https://www.kareemzaher.com/services.html</loc>
-    <lastmod>2026-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -28,37 +28,37 @@
   <!-- Service Detail Pages -->
   <url>
     <loc>https://www.kareemzaher.com/services/varicocelectomy/</loc>
-    <lastmod>2025-10-15</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kareemzaher.com/services/laser_lithotripsy/</loc>
-    <lastmod>2025-10-15</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kareemzaher.com/services/turp/</loc>
-    <lastmod>2025-10-15</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kareemzaher.com/services/penile_prothesis/</loc>
-    <lastmod>2025-10-15</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kareemzaher.com/services/pcnl/</loc>
-    <lastmod>2025-10-15</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.kareemzaher.com/services/turbt/</loc>
-    <lastmod>2025-10-15</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -66,9 +66,17 @@
   <!-- Articles Listing Page -->
   <url>
     <loc>https://www.kareemzaher.com/articles.html</loc>
-    <lastmod>2026-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
+  </url>
+
+  <!-- Video Cases Page -->
+  <url>
+    <loc>https://www.kareemzaher.com/video_cases/</loc>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 
   <!-- Article Pages -->
@@ -157,10 +165,36 @@
     <priority>0.80</priority>
   </url>
 
+  <!-- Video Case Detail Pages -->
+  <url>
+    <loc>https://www.kareemzaher.com/video_cases/microscopic-varicocelectomy/</loc>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.kareemzaher.com/video_cases/laser-lithotripsy/</loc>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.kareemzaher.com/video_cases/turbt/</loc>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://www.kareemzaher.com/video_cases/penile-prosthesis/</loc>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+
   <!-- Reviews Page -->
   <url>
     <loc>https://www.kareemzaher.com/reviews.html</loc>
-    <lastmod>2026-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -168,7 +202,7 @@
   <!-- Erection Test Page -->
   <url>
     <loc>https://www.kareemzaher.com/erection_test.html</loc>
-    <lastmod>2026-06-30T00:00:00+00:00</lastmod>
+    <lastmod>2026-12-01T00:00:00+00:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.70</priority>
   </url>
