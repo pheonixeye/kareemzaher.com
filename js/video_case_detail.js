@@ -69,7 +69,7 @@ async function render() {
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.setAttribute("content", item.shortDescription || item.description || "");
   const canon = document.querySelector('link[rel="canonical"]');
-  if (canon) canon.setAttribute("href", `https://www.kareemzaher.com/video_cases/${item.slug}/`);
+  if (canon) canon.setAttribute("href", `https://kareemzaher.com/video_cases/${item.slug}/`);
 
   const facts = (item.facts || []).map(f => `<div class="vc-fact"><span class="vc-fact-k">${esc(f.label)}</span><span class="vc-fact-v">${esc(f.value)}</span></div>`).join("");
   const steps = (item.steps || []).map((s, i) => `<div class="vc-step"><div class="vc-step-num">${i+1}</div><div><h3>${esc(s.title)}</h3><p>${esc(s.body)}</p></div></div>`).join("");

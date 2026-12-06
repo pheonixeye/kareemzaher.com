@@ -3,3 +3,10 @@ node_modules
 /server
 server
 extra.js
+
+# Local SEO skill install (third-party, per-machine; see .opencode/skills/seo/README.local.md)
+/.opencode/skills/
+/.opencode/commands/seo.md
+
+# SEO audit output folders
+*-audit/

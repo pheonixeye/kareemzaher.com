@@ -1,3 +1,5 @@
-User-agent: * 
+User-agent: *
 Allow: /
-Sitemap: https://www.kareemzaher.com/sitemap.xml
+
+# Single canonical host: the apex. www 301s here.
+Sitemap: https://kareemzaher.com/sitemap.xml

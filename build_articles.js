@@ -14,7 +14,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE_URL = "https://www.kareemzaher.com";
+const SITE_URL = "https://kareemzaher.com";
 const ARTICLES_DIR = path.join(__dirname, "articles");
 
 // ─── Helpers ────────────────────────────────────────────────────────────────
@@ -127,9 +127,8 @@ ${article.relatedArticles.map(rel => `        <a href="../${rel.filePath}" class
   <!-- Preload LCP article hero image -->
   <link rel="preload" href="${escapeHtml(article.imgUrl)}" as="image" fetchpriority="high" />
 
-  <!-- Google Fonts Preconnect -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Self-hosted Cairo: preload the Arabic subset used above the fold -->
+  <link rel="preload" href="../fonts/cairo-arabic.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- Open Graph Meta Tags - Arabic -->
   <meta property="og:title" content="${escapeHtml(article.title)}" />
@@ -168,7 +167,7 @@ ${article.relatedArticles.map(rel => `        <a href="../${rel.filePath}" class
     "inLanguage": "ar",
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": "https://kareemzaher.com/articles/article${article.id}.html"
+      "@id": "${canonicalUrl}"
     },
     "image": "${escapeJsonString(article.imgUrl)}",
     "publisher": {
@@ -184,8 +183,7 @@ ${article.relatedArticles.map(rel => `        <a href="../${rel.filePath}" class
   </script>
 ${faqSchemaScript}
 
-  <!-- Cairo Font with font-display:swap -->
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Cairo is self-hosted in styles.css (@font-face) -->
 
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../styles/social_links.css" />
@@ -215,16 +213,29 @@ ${faqSchemaScript}
       <a href="../index.html" lang-key="Home">الرئيسية</a> &gt; <a href="../articles.html" lang-key="Articles">المقالات</a> &gt; <span>${escapeHtml(article.title)}</span>
     </nav>
     <br />
-    <img id="article-img-file" src="" alt="article main image" width="300" height="300" />
-    <h1 id="article-long-title">articleLongTitle</h1>
+    <img id="article-img-file" src="${escapeHtml(article.imgUrl)}" alt="${escapeHtml(article.title)}" width="300" height="300" />
+    <h1 id="article-long-title">${escapeHtml(article.title)}</h1>
     <br />
-    <h3 id="article-long-description">articleLongDescription</h3>
+    <h3 id="article-long-description">${escapeHtml(article.description)}</h3>
     <br />
     ${tocHtml}
     <div id="article-paragraphs-container">
       <!--load_article_page.js -->
     </div>
     ${relatedHtml}
+
+    <!-- Bridge article traffic to the commercial pages (GSC: 98% of clicks never reach one) -->
+    <section class="article-cta" aria-labelledby="article-cta-title">
+      <h2 id="article-cta-title">هل تحتاج إلى استشارة متخصصة؟</h2>
+      <p>
+        عيادة د. كريم زاهر لجراحة المسالك البولية والذكورة في زهراء المعادي.
+        نستقبلكم السبت والثلاثاء والأربعاء والخميس من 7 إلى 10 مساءً.
+      </p>
+      <div class="article-cta-actions">
+        <a class="article-cta-btn" href="../appointments.html">احجز موعدك</a>
+        <a class="article-cta-btn article-cta-btn--ghost" href="../services.html">تعرّف على الخدمات</a>
+      </div>
+    </section>
   </div>
 
   <script src="../js/nav_and_footer_add.js" type="module"></script>
@@ -269,16 +280,16 @@ function generateSitemap(articles) {
   // Static pages
   const staticPages = [
     { loc: "/", changefreq: "weekly", priority: "1.00" },
-    { loc: "/appointments.html", changefreq: "weekly", priority: "1.00" },
-    { loc: "/services.html", changefreq: "monthly", priority: "0.90" },
-    { loc: "/articles.html", changefreq: "weekly", priority: "0.90" },
+    { loc: "/appointments", changefreq: "weekly", priority: "1.00" },
+    { loc: "/services", changefreq: "monthly", priority: "0.90" },
+    { loc: "/articles", changefreq: "weekly", priority: "0.90" },
     { loc: "/video_cases/", changefreq: "weekly", priority: "0.85" },
   ];
 
   // Trailing static pages
   const trailingPages = [
-    { loc: "/reviews.html", changefreq: "weekly", priority: "0.80" },
-    { loc: "/erection_test.html", changefreq: "monthly", priority: "0.70" },
+    { loc: "/reviews", changefreq: "weekly", priority: "0.80" },
+    { loc: "/erection_test", changefreq: "monthly", priority: "0.70" },
   ];
 
   const videoCasePages = [
@@ -362,7 +373,7 @@ function generateSitemap(articles) {
       (article.datePublished || today.split("T")[0]) + "T00:00:00+00:00";
     xml += `
   <url>
-    <loc>${SITE_URL}/articles/article${article.id}.html</loc>
+    <loc>${SITE_URL}/articles/article${article.id}</loc>
     <lastmod>${articleDate}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>

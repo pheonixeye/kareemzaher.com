@@ -275,3 +275,65 @@
         grid-template-columns: 1fr;
     }
 }
+/* ─── Article → booking bridge ─────────────────────────────────────────────
+   Added so the ~3,600 monthly article visitors have a server-rendered path
+   into the service pages and the booking page. */
+
+.article-cta {
+  margin: 32px 0 8px;
+  padding: 24px;
+  border: 1px solid var(--lightgrey, #efefef);
+  border-radius: 14px;
+  background: #fafcfe;
+  text-align: center;
+}
+
+.article-cta h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: var(--darkblue, #005a9c);
+}
+
+.article-cta p {
+  margin: 0 auto 18px;
+  max-width: 46ch;
+  line-height: 1.9;
+  color: var(--darkgrey, #1c1c1c);
+}
+
+.article-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.article-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--darkblue, #005a9c);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.article-cta-btn:hover,
+.article-cta-btn:focus-visible {
+  background: var(--bevanblue, #1a5067);
+}
+
+.article-cta-btn--ghost {
+  background: transparent;
+  color: var(--darkblue, #005a9c);
+  border: 1px solid var(--darkblue, #005a9c);
+}
+
+.article-cta-btn--ghost:hover,
+.article-cta-btn--ghost:focus-visible {
+  background: rgba(0, 90, 156, 0.08);
+}

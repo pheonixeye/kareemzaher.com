@@ -74,7 +74,7 @@ export const articlesMeta = [
    },
    {
       id: 9,
-      title: "نزول دم في البول: هل هو خطير؟ الأسباب، طرق التشخيص، ومتى يجب زيارة دكتور المسالك البولية",
+      title: "نزول دم في البول: الأسباب ومتى يكون خطيرًا؟",
       description: "تعرف على أسباب نزول دم في البول عند الرجال والنساء، ومتى يكون خطيرًا، وكيف يتم تشخيصه وعلاجه، وما هي الحالات التي تستدعي زيارة دكتور المسالك البولية بشكل عاجل.",
       imgUrl: "https://res.cloudinary.com/dw5zbj6pk/image/upload/v1781208407/article9_irrbvz.webp",
       filePath: "articles/article9.html",
@@ -82,7 +82,7 @@ export const articlesMeta = [
    },
    {
       id: 10,
-      title: "ألم الخصية: الأسباب ومتى يكون طارئًا؟ الدليل الشامل لفهم ألم الخصيتين وطرق العلاج",
+      title: "ألم الخصية: الأسباب ومتى يكون طارئًا؟",
       description: "تعرف على أسباب ألم الخصية، ومتى يكون حالة طارئة تستدعي التدخل السريع، وكيف يتم التشخيص والعلاج، مع نصائح مهمة للحفاظ على صحة الخصيتين والخصوبة.",
       imgUrl: "https://res.cloudinary.com/dw5zbj6pk/image/upload/v1781209221/article10_fo4xkx.webp",
       filePath: "articles/article10.html",
