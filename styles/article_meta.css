@@ -118,6 +118,7 @@
 }
 
 /* Page Section Title Specific Styling */
+#articles-id .section-title h1,
 #articles-id .section-title h2 {
     text-align: center;
     color: var(--bevanblue);
@@ -139,6 +140,7 @@
         height: 200px;
     }
 
+    #articles-id .section-title h1,
     #articles-id .section-title h2 {
         font-size: 2rem;
         margin-top: 30px;
