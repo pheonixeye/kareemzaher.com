@@ -48,6 +48,19 @@ function loadArticles() {
   return articles;
 }
 
+// ─── Arabic text normalisation (used for duplicate detection) ───────────────
+
+function normalizeArabic(value) {
+  return String(value)
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[إأآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/[^\w\u0600-\u06FF ]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 // ─── Generate article HTML ──────────────────────────────────────────────────
 
 function generateArticleHtml(article) {
@@ -83,13 +96,68 @@ ${faqEntities.join(",\n")}
   </script>`;
   }
 
+  // FAQPage markup is only valid when the same Q&A is visible on the page.
+  // Skip an item only when its question already exists as a heading AND its
+  // answer already exists in the body; render the rest.
+  const paragraphAnchors = new Set(
+    (article.paragraphs || []).map((p) => p.anchor).filter(Boolean)
+  );
+  const paragraphTitles = (article.paragraphs || []).map((p) =>
+    normalizeArabic(p.title)
+  );
+  const bodyText = normalizeArabic(
+    (article.paragraphs || []).map((p) => p.body).join(" ")
+  );
+  const questionIsHeading = (question) => {
+    const q = normalizeArabic(question);
+    if (!q) return false;
+    return paragraphTitles.some(
+      (title) => title === q || title.includes(q) || q.includes(title)
+    );
+  };
+  const faqItems = (article.faq || []).filter((item) => {
+    const probe = normalizeArabic(item.answer).slice(0, 45);
+    const answerInBody = probe.length > 0 && bodyText.includes(probe);
+    return !(answerInBody && questionIsHeading(item.question));
+  });
+  const faqAnchor = paragraphAnchors.has("common-questions")
+    ? "faq-quick"
+    : "common-questions";
+
+  let faqHtml = "";
+  if (faqItems.length > 0) {
+    faqHtml = `
+    <section id="${faqAnchor}" class="article-faq">
+      <h2>أسئلة وأجوبة سريعة</h2>
+${faqItems
+  .map(
+    (item) => `      <div class="article-faq-item">
+        <h3>${escapeHtml(item.question)}</h3>
+        <p>${escapeHtml(item.answer)}</p>
+      </div>`
+  )
+  .join("\n")}
+    </section>
+    <br />`;
+  }
+
+  // Drop table-of-contents entries that have no matching anchor in the page,
+  // so the TOC never links to a heading that does not exist.
+  const validAnchors = new Set([
+    ...paragraphAnchors,
+    ...(faqHtml ? [faqAnchor] : []),
+  ]);
+  const tocItems = (article.tableOfContents || []).filter((toc) =>
+    validAnchors.has(toc.anchor)
+  );
+
   let tocHtml = "";
-  if (Array.isArray(article.tableOfContents) && article.tableOfContents.length > 0) {
+  if (tocItems.length > 0) {
     tocHtml = `
     <div id="table-of-contents" class="table-of-contents">
       <h2>جدول المحتويات</h2>
       <ul>
-${article.tableOfContents.map(toc => `        <li><a href="#${toc.anchor}">${escapeHtml(toc.title)}</a></li>`).join("\n")}
+${tocItems.map(toc => `        <li><a href="#${toc.anchor}">${escapeHtml(toc.title)}</a></li>`).join("\n")}
       </ul>
     </div>
     <br />`;
@@ -222,6 +290,7 @@ ${faqSchemaScript}
     <div id="article-paragraphs-container">
       <!--load_article_page.js -->
     </div>
+    ${faqHtml}
     ${relatedHtml}
 
     <!-- Bridge article traffic to the commercial pages (GSC: 98% of clicks never reach one) -->

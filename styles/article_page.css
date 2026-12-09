@@ -337,3 +337,41 @@
 .article-cta-btn--ghost:focus-visible {
   background: rgba(0, 90, 156, 0.08);
 }
+
+/* ─── FAQ recap ────────────────────────────────────────────────────────────
+   Renders the FAQPage answers that are not already in the article body, so
+   the structured data matches visible content. */
+
+.article-faq {
+  margin: 8px 0 8px;
+  padding: 8px 0 0;
+}
+
+.article-faq h2 {
+  margin: 0 0 16px;
+  font-size: 22px;
+  color: var(--darkblue, #005a9c);
+}
+
+.article-faq-item {
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--lightgrey, #efefef);
+}
+
+.article-faq-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.article-faq-item h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--bevanblue, #1a5067);
+}
+
+.article-faq-item p {
+  margin: 0;
+  line-height: 1.9;
+}
