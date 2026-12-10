@@ -17,6 +17,11 @@ const path = require("path");
 const SITE_URL = "https://kareemzaher.com";
 const ARTICLES_DIR = path.join(__dirname, "articles");
 
+// Articles consolidated into another page: keep the JSON for the record, but
+// stop publishing the HTML, the listing card and the sitemap entry. A 301 for
+// /articles/article7 lives in _redirects.
+const RETIRED_ARTICLE_IDS = new Set([7]);
+
 // ─── Helpers ────────────────────────────────────────────────────────────────
 
 function escapeHtml(str) {
@@ -70,34 +75,8 @@ function generateArticleHtml(article) {
   const today = new Date().toISOString().split("T")[0];
   const datePublished = article.datePublished || today;
   // Only bump dateModified when an article actually changed: set `dateModified`
-  // in the JSON by hand. Rebuilding must not claim all 14 articles changed today.
+  // in the JSON by hand. Rebuilding must not claim every article changed today.
   const dateModified = article.dateModified || datePublished;
-
-  let faqSchemaScript = "";
-  if (Array.isArray(article.faq) && article.faq.length > 0) {
-    const faqEntities = article.faq.map(item => {
-      return `      {
-        "@type": "Question",
-        "name": "${escapeJsonString(item.question)}",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "${escapeJsonString(item.answer)}"
-        }
-      }`;
-    });
-
-    faqSchemaScript = `
-  <!-- Schema.org JSON-LD - FAQPage -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-${faqEntities.join(",\n")}
-    ]
-  }
-  </script>`;
-  }
 
   // FAQPage markup is only valid when the same Q&A is visible on the page.
   // Skip an item only when its question already exists as a heading AND its
@@ -126,6 +105,62 @@ ${faqEntities.join(",\n")}
   const faqAnchor = paragraphAnchors.has("common-questions")
     ? "faq-quick"
     : "common-questions";
+
+  // Schema mirrors the visible block only, never the filtered-out questions.
+  let faqSchemaScript = "";
+  if (faqItems.length > 0) {
+    const faqEntities = faqItems.map(item => {
+      return `      {
+        "@type": "Question",
+        "name": "${escapeJsonString(item.question)}",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "${escapeJsonString(item.answer)}"
+        }
+      }`;
+    });
+
+    faqSchemaScript = `
+  <!-- Schema.org JSON-LD - FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+${faqEntities.join(",\n")}
+    ]
+  }
+  </script>`;
+  }
+
+  const breadcrumbSchema = `
+  <!-- Schema.org JSON-LD - BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "الرئيسية",
+        "item": "${SITE_URL}/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "المقالات",
+        "item": "${SITE_URL}/articles"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "${escapeJsonString(article.title)}",
+        "item": "${canonicalUrl}"
+      }
+    ]
+  }
+  </script>`;
 
   let faqHtml = "";
   if (faqItems.length > 0) {
@@ -181,6 +216,18 @@ ${article.relatedArticles.map(rel => `        <a href="../${rel.filePath}" class
     <br />`;
   }
 
+  let serviceHtml = "";
+  if (article.serviceLink && article.serviceLink.url) {
+    const link = article.serviceLink;
+    serviceHtml = `
+    <aside class="article-service" aria-label="خدمة ذات صلة">
+      <span class="article-service-kicker">${escapeHtml(link.label || "خدمة ذات صلة")}</span>
+      <h2 class="article-service-title"><a href="${escapeHtml(link.url)}">${escapeHtml(link.title)}</a></h2>
+      <p>${escapeHtml(link.text || "")}</p>
+      <a class="article-service-btn" href="${escapeHtml(link.url)}">تعرّف على الخدمة</a>
+    </aside>`;
+  }
+
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
@@ -228,9 +275,11 @@ ${article.relatedArticles.map(rel => `        <a href="../${rel.filePath}" class
     "description": "${escapeJsonString(article.description)}",
     "url": "${canonicalUrl}",
     "author": {
-      "@type": "Person",
+      "@type": "Physician",
+      "@id": "https://kareemzaher.com/#physician",
       "name": "د. كريم زاهر",
       "jobTitle": "استشاري جراحة المسالك البولية والذكورة",
+      "medicalSpecialty": "Urology and Andrology",
       "url": "https://kareemzaher.com"
     },
     "datePublished": "${datePublished}",
@@ -253,6 +302,7 @@ ${article.relatedArticles.map(rel => `        <a href="../${rel.filePath}" class
   }
   </script>
 ${faqSchemaScript}
+${breadcrumbSchema}
 
   <!-- Cairo is self-hosted in styles.css (@font-face) -->
 
@@ -293,8 +343,7 @@ ${faqSchemaScript}
     <div id="article-paragraphs-container">
       <!--load_article_page.js -->
     </div>
-    ${faqHtml}
-    ${relatedHtml}
+${serviceHtml}${faqHtml}${relatedHtml}
 
     <!-- Bridge article traffic to the commercial pages (GSC: 98% of clicks never reach one) -->
     <section class="article-cta" aria-labelledby="article-cta-title">
@@ -492,8 +541,12 @@ function generateSitemap(articles) {
 function main() {
   console.log("🔨 Building articles...\n");
 
-  const articles = loadArticles();
-  console.log(`   Found ${articles.length} article JSON files.\n`);
+  const allArticles = loadArticles();
+  const articles = allArticles.filter((a) => !RETIRED_ARTICLE_IDS.has(a.id));
+  console.log(
+    `   Found ${allArticles.length} article JSON files ` +
+    `(${allArticles.length - articles.length} retired, not published).\n`
+  );
 
   // 1. Generate HTML files
   for (const article of articles) {

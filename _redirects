@@ -1,0 +1,5 @@
+# Retired duplicate: the premature-ejaculation cluster is consolidated into
+# article1. Keep the 301s stable; article7 is no longer built or listed.
+/articles/article7        /articles/article1  301
+/articles/article7.html   /articles/article1  301
+/articles/article7/       /articles/article1  301

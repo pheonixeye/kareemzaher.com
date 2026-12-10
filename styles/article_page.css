@@ -338,6 +338,67 @@
   background: rgba(0, 90, 156, 0.08);
 }
 
+/* ─── Article → specific service link ─────────────────────────────────────
+   A contextually relevant service callout, distinct from the generic booking
+   CTA. Server-rendered so it is crawlable without JavaScript. */
+
+.article-service {
+  margin: 28px 0 8px;
+  padding: 20px 22px;
+  border: 1px solid #dbe7f3;
+  border-radius: 14px;
+  background: #f5f9fd;
+}
+
+.article-service-kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #0d7490;
+}
+
+.article-service-title {
+  margin: 6px 0 8px;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.article-service-title a {
+  color: var(--darkblue, #005a9c);
+  text-decoration: none;
+}
+
+.article-service-title a:hover,
+.article-service-title a:focus-visible {
+  text-decoration: underline;
+}
+
+.article-service p {
+  margin: 0 0 14px;
+  line-height: 1.9;
+  color: var(--darkgrey, #1c1c1c);
+}
+
+.article-service-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 9px;
+  background: var(--darkblue, #005a9c);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.article-service-btn:hover,
+.article-service-btn:focus-visible {
+  background: var(--bevanblue, #1a5067);
+}
+
 /* ─── FAQ recap ────────────────────────────────────────────────────────────
    Renders the FAQPage answers that are not already in the article body, so
    the structured data matches visible content. */
