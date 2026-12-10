@@ -69,6 +69,9 @@ function generateArticleHtml(article) {
   const canonicalUrl = `${SITE_URL}/articles/${articleForCannonical}`;
   const today = new Date().toISOString().split("T")[0];
   const datePublished = article.datePublished || today;
+  // Only bump dateModified when an article actually changed: set `dateModified`
+  // in the JSON by hand. Rebuilding must not claim all 14 articles changed today.
+  const dateModified = article.dateModified || datePublished;
 
   let faqSchemaScript = "";
   if (Array.isArray(article.faq) && article.faq.length > 0) {
@@ -231,7 +234,7 @@ ${article.relatedArticles.map(rel => `        <a href="../${rel.filePath}" class
       "url": "https://kareemzaher.com"
     },
     "datePublished": "${datePublished}",
-    "dateModified": "${today}",
+    "dateModified": "${dateModified}",
     "inLanguage": "ar",
     "mainEntityOfPage": {
       "@type": "WebPage",
@@ -439,7 +442,8 @@ function generateSitemap(articles) {
 
   for (const article of articles) {
     const articleDate =
-      (article.datePublished || today.split("T")[0]) + "T00:00:00+00:00";
+      (article.dateModified || article.datePublished || today.split("T")[0]) +
+      "T00:00:00+00:00";
     xml += `
   <url>
     <loc>${SITE_URL}/articles/article${article.id}</loc>
